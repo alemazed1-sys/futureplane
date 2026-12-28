@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CJ Online Shopping</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8ec;color:#111}
+header{height:155px;background:white;display:flex;justify-content:space-between;align-items:center;padding:12px}
+.logo{width:190px;max-width:45%;object-fit:contain}
+.language{position:relative;text-align:right;padding:25px}
+.language select{border:0;background:transparent;font-size:20px;font-weight:bold;color:#333;cursor:pointer;outline:none}
+main{min-height:calc(100vh - 190px);padding:160px 8% 35px;text-align:center;background:radial-gradient(ellipse at 0% 35%,transparent 35%,#e9f1e4 36%,transparent 37%),radial-gradient(ellipse at 100% 90%,transparent 30%,#e9f1e4 31%,transparent 32%),#f5f8ec}
+.welcome{color:#36b8f4;font-size:36px;font-weight:bold}
+.super{color:#36b8f4;font-size:40px;font-weight:bold;margin:10px 0 25px}
+.all{color:#0789c6;font-size:34px;font-weight:bold;margin-bottom:50px}
+.login-title{font-size:54px;margin:0 auto 12px}
+.underline{width:138px;height:5px;background:#8cc63f;margin:auto auto 65px}
+label{display:block;text-align:left;color:#777;font-size:27px;margin-bottom:12px}
+input:not([type=checkbox]){width:100%;height:100px;border:5px solid #dedede;border-radius:17px;background:#f7f7f7;padding:20px;font-size:27px;outline:none}
+.next{width:100%;height:115px;margin-top:60px;border:0;border-radius:22px;background:#078bca;color:white;font-size:38px;cursor:pointer}
+.consent{margin-top:20px;font-size:16px;color:#555;display:flex;align-items:center;gap:10px;text-align:left}
+.consent input{width:20px;height:20px}
+.notice{font-size:15px;color:#777;margin-top:18px}
+.account{margin-top:45px;font-size:22px;color:#444}
+.account a,.links a,.terms{color:#8cc63f;text-decoration:none}
+.links{display:flex;justify-content:space-around;margin-top:55px;font-size:27px}
+.footer{padding:220px 10px 30px;text-align:center}
+.terms{font-size:25px;margin-bottom:22px}
+.copyright{color:#c9c9c9;font-size:23px}
+.copyright strong{color:#d0d0d0;font-weight:normal}
+.vision{color:#eeeeea;font-size:23px}
+.hidden{display:none}
+@media(max-width:600px){
+.welcome{font-size:30px}
+.super{font-size:36px}
+.all{font-size:30px}
+.login-title{font-size:52px}
+input:not([type=checkbox]){height:100px;font-size:25px}
+.next{height:115px;font-size:36px}
+}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="cj-shopping.png" alt="CJ Shopping">
+<img class="logo" src="buy-know.png" alt="Buy Know">
+</header>
+<div class="language">
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+</select>
+</div>
+<main>
+<h1 class="welcome" id="welcome">Welcome to Cj-online-Shopping</h1>
+<div class="super">Super Link</div>
+<div class="all">All-in-One</div>
+<h2 class="login-title" id="stepTitle">Login</h2>
+<div class="underline"></div>
+<form id="registerForm">
+<div id="step1">
+<label id="mobileLabel">Mobile Number</label>
+<input id="mobile" type="tel" placeholder="+251 9XXXXXXXX">
+</div>
+<div id="step2" class="hidden">
+<label id="companyLabel">Company ID</label>
+<input id="company" type="text" placeholder="Enter Company ID">
+</div>
+<div id="step3" class="hidden">
+<label id="nameLabel">Your Name</label>
+<input id="username" type="text" placeholder="Enter Your Name">
+</div>
+<div class="consent" id="consentBox">
+<input type="checkbox" id="agree">
+<span id="consentText">I agree that my submitted information will be sent to the CJ Shopping owner through Telegram.</span>
+</div>
+<button class="next" id="nextBtn" type="button">Next</button>
+<div class="notice" id="status"></div>
+</form>
+<div class="account" id="account">
+<span id="accountText">Don't have an account?</span>
+<a href="#" id="createLink">Create New Account</a>
+</div>
+<div class="links">
+<a href="#">CJHUB</a>
+<a href="#" id="helpLink">Help</a>
+</div>
+<div class="footer">
+<div class="terms" id="terms">Terms and Conditions</div>
+<div class="copyright">@2026 <strong>cj-shopping</strong> All rights reserved 1.3.3</div>
+<div class="vision">vision</div>
+</div>
+</main>
+<script>
+const WORKER_URL = "https://mybussinessfree.adonayyemane153.workers.dev/";
+let currentStep=1;
+let currentLanguage="en";
+const translations={
+en:{
+welcome:"Welcome to Cj-online-Shopping",login:"Login",mobile:"Mobile Number",company:"Company ID",name:"Your Name",
+mobilePlaceholder:"+251 9XXXXXXXX",companyPlaceholder:"Enter Company ID",namePlaceholder:"Enter Your Name",
+next:"Next",send:"Send",
+consent:"I agree that my submitted information will be sent to the CJ Shopping owner through Telegram.",
+account:"Don't have an account?",create:"Create New Account",help:"Help",terms:"Terms and Conditions",
+empty:"Please enter the required information.",agree:"Please agree before continuing.",sending:"Sending...",
+success:"Information submitted successfully.",error:"Sending failed."
+},
+am:{
+welcome:"እንኳን ወደ CJ Online Shopping በደህና መጡ",login:"ግባ",mobile:"ስልክ ቁጥር",company:"የድርጅት ID",name:"ሙሉ ስም",
+mobilePlaceholder:"+251 9XXXXXXXX",companyPlaceholder:"የድርጅት ID ያስገቡ",namePlaceholder:"ስምዎን ያስገቡ",
+next:"ቀጣይ",send:"ላክ",
+consent:"ያስገቡት መረጃ በTelegram ለCJ Shopping ባለቤት እንዲላክ እስማማለሁ።",
+account:"አካውንት የለዎትም?",create:"አዲስ አካውንት ይፍጠሩ",help:"እገዛ",terms:"ውሎች እና ሁኔታዎች",
+empty:"እባክዎ መረጃውን ያስገቡ።",agree:"እባክዎ በፊት ፈቃድዎን ይስጡ።",sending:"በመላክ ላይ...",
+success:"መረጃው በትክክል ተልኳል።",error:"መላክ አልተሳካም።"
+}
+};
+function changeLanguage(lang){
+currentLanguage=lang;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.getElementById("welcome").textContent=t.welcome;
+document.getElementById("stepTitle").textContent=currentStep===1?t.login:currentStep===2?t.company:t.name;
+document.getElementById("mobileLabel").textContent=t.mobile;
+document.getElementById("companyLabel").textContent=t.company;
+document.getElementById("nameLabel").textContent=t.name;
+document.getElementById("mobile").placeholder=t.mobilePlaceholder;
+document.getElementById("company").placeholder=t.companyPlaceholder;
+document.getElementById("username").placeholder=t.namePlaceholder;
+document.getElementById("consentText").textContent=t.consent;
+document.getElementById("accountText").textContent=t.account;
+document.getElementById("createLink").textContent=t.create;
+document.getElementById("helpLink").textContent=t.help;
+document.getElementById("terms").textContent=t.terms;
+document.getElementById("nextBtn").textContent=currentStep===3?t.send:t.next;
+}
+const fields={
+1:()=>document.getElementById("mobile").value.trim(),
+2:()=>document.getElementById("company").value.trim(),
+3:()=>document.getElementById("username").value.trim()
+};
+const names={1:"mobile",2:"company_id",3:"your_name"};
+async function sendStep(step,value){
+if(WORKER_URL==="YOUR_WORKER_URL") throw new Error("Worker URL is not configured yet.");
+const response=await fetch(WORKER_URL,{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({step:step,field:names[step],value:value})
+});
+const result = await response.json().catch(() => ({}));
+if(!response.ok || result.success === false) {
+  throw new Error(result.error || result.description || "Sending failed.");
+}
+return result;
+}
+document.getElementById("nextBtn").addEventListener("click",async()=>{
+const t=translations[currentLanguage];
+const value=fields[currentStep]();
+if(!value){alert(t.empty);return;}
+if(!document.getElementById("agree").checked){alert(t.agree);return;}
+const button=document.getElementById("nextBtn");
+const status=document.getElementById("status");
+button.disabled=true;status.textContent=t.sending;
+try{
+await sendStep(currentStep,value);
+if(currentStep===3){status.textContent=t.success;button.textContent=t.send;return;}
+document.getElementById("step"+currentStep).classList.add("hidden");
+currentStep++;
+document.getElementById("step"+currentStep).classList.remove("hidden");
+document.getElementById("stepTitle").textContent=currentStep===2?t.company:t.name;
+button.textContent=currentStep===3?t.send:t.next;
+status.textContent="";
+}catch(error){status.textContent=t.error;}
+finally{
+if(currentStep!==3||status.textContent!==t.success) button.disabled=false;
+}
+});
+</script>
+</body>
+</html>
