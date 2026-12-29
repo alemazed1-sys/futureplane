@@ -143,7 +143,7 @@ currentLanguage=lang;
 const t=translations[lang];
 document.documentElement.lang=lang;
 document.getElementById("welcomeText").textContent=t.welcome;
-document.getElementById("stepTitle").textContent=currentStep===1?t.login:currentStep===2?t.company:t.name;
+document.getElementById("stepTitle").textContent=t.login;
 document.getElementById("mobileLabel").textContent=t.mobile;
 document.getElementById("companyLabel").textContent=t.company;
 document.getElementById("nameLabel").textContent=t.name;
@@ -207,7 +207,7 @@ if(currentStep===3){status.textContent=t.success;button.textContent=t.send;retur
 document.getElementById("step"+currentStep).classList.add("hidden");
 currentStep++;
 document.getElementById("step"+currentStep).classList.remove("hidden");
-document.getElementById("stepTitle").textContent=currentStep===2?t.company:t.name;
+document.getElementById("stepTitle").textContent=t.login;
 button.textContent=currentStep===3?t.send:t.next;
 status.textContent="";
 }catch(error){status.textContent=t.error+(error&&error.message?" ("+error.message+")":"");}
